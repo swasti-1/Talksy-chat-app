@@ -1,26 +1,37 @@
+/* app/globals.css */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Custom header background styles */
+header {
+  /* Default for light mode */
+  background-color: white; /* Or any light color you prefer, e.g., #f8fafc for a very light gray */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Apply dark background when the html tag has the 'dark' class */
+html.dark header {
+  background-color: #171717; /* A dark gray, equivalent to Tailwind's gray-800 or gray-900 */
+}
+.avatar-fallback {
+  /* Default for light mode */
+  background-color: #e5e7eb; /* Light gray for light mode (e.g., Tailwind gray-200) */
+  color: black; /* Dark text for light mode */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Apply dark background when the html tag has the 'dark' class */
+html.dark .avatar-fallback {
+  background-color: white; /* White background for dark mode */
+  color: black; /* Black text for dark mode */
+}
+.msg{
+    color:black;
+    
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html.dark .msg{
+    color:white;
+}
+
+html.dark .home-class{
+   background-color: #171717;
 }
